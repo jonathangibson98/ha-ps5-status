@@ -1,4 +1,4 @@
-"""The PS5 as a media player: off, rest mode (standby), on, or playing a game with its title and picture.
+"""The PS5 as a media player: off (including rest mode), on, or playing a game with its title and picture.
 Turns the console on once it's linked through Remote Play (in the integration's options)."""
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import Ps5ConfigEntry
-from .const import POWER_ON, POWER_REST
+from .const import POWER_ON
 from .entity import Ps5Entity
 from .remoteplay import async_wake
 
@@ -47,8 +47,8 @@ class Ps5MediaPlayer(Ps5Entity, MediaPlayerEntity):
     @property
     def state(self) -> MediaPlayerState:
         d = self.coordinator.data
-        if d.power == POWER_REST:
-            return MediaPlayerState.STANDBY
+        # Home Assistant removed MediaPlayerState.STANDBY. Rest mode shows as off (the console can still be
+        # woken from here); the "power" attribute and the power sensor still say "rest".
         if d.power != POWER_ON:
             return MediaPlayerState.OFF
         return MediaPlayerState.PLAYING if d.game else MediaPlayerState.ON

@@ -87,7 +87,7 @@ async def test_entities_follow_console(hass):
         answer["r"] = REST
         async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=6))
         await hass.async_block_till_done()
-        assert st("media_player.ps5_512").state == "standby" and st("sensor.ps5_512_power").state == "rest"
+        assert st("media_player.ps5_512").state == "off" and st("sensor.ps5_512_power").state == "rest"
         assert st("binary_sensor.ps5_512_awake").state == "off"
         assert st("sensor.ps5_512_now_playing").state == "unknown"  # nothing playing in rest mode, even if PSN lags
 

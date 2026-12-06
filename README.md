@@ -6,7 +6,7 @@ Your PS5's **real power state** (on, rest mode, off) straight from your home net
 
 | Entity | What it shows |
 |---|---|
-| `media_player.<ps5>` | **off**, **standby** (rest mode), **on**, or **playing** with the game title and cover art. Works in any media card. Its power button turns the PS5 on once it's linked |
+| `media_player.<ps5>` | **off** (rest mode shows as off; the `power` attribute says `rest`), **on**, or **playing** with the game title and cover art. Works in any media card. Its power button turns the PS5 on once it's linked |
 | `sensor.<ps5>_power` | On / Rest mode / Off |
 | `sensor.<ps5>_now_playing` | The game, empty when nothing is playing |
 | `sensor.<ps5>_who_s_playing` | Which of your PSN accounts is on the console (Alex, Chris...) |

@@ -98,7 +98,7 @@ async def test_whos_playing(hass):
         async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=6))
         await hass.async_block_till_done()
         mp = hass.states.get("media_player.ps5_512")
-        assert mp.state == "standby" and mp.attributes.get("media_title") is None
+        assert mp.state == "off" and mp.attributes.get("media_title") is None
         assert mp.attributes["whos_playing"] is None
         assert await hass.config_entries.async_unload(entry.entry_id)
 
